@@ -10,7 +10,8 @@
 #include "EnhancedInputSubsystems.h"
 #include "InputActionValue.h"
 #include "Engine/LocalPlayer.h"
-
+// Include the full HealthComponent definition so we can create and call functions on it
+#include "HealthComponent.h"
 DEFINE_LOG_CATEGORY(LogTemplateCharacter);
 
 //////////////////////////////////////////////////////////////////////////
@@ -34,7 +35,8 @@ AFPSTemplateCharacter::AFPSTemplateCharacter()
 	Mesh1P->bCastDynamicShadow = false;
 	Mesh1P->CastShadow = false;
 	Mesh1P->SetRelativeLocation(FVector(-30.f, 0.f, -150.f));
-
+	// Create the health component and attach it to this character
+	HealthComponent = CreateDefaultSubobject<UHealthComponent>(TEXT("Health Component"));
 }
 
 //////////////////////////////////////////////////////////////////////////// Input
@@ -99,4 +101,20 @@ void AFPSTemplateCharacter::Look(const FInputActionValue& Value)
 		AddControllerYawInput(LookAxisVector.X);
 		AddControllerPitchInput(LookAxisVector.Y);
 	}
+}
+
+// Handles incoming damage applied to this character
+float AFPSTemplateCharacter::TakeDamage(float DamageAmount, struct FDamageEvent const& DamageEvent, class AController* EventInstigator, AActor* DamageCauser)
+{
+	// Call the parent class TakeDamage implementation first
+	Super::TakeDamage(DamageAmount, DamageEvent, EventInstigator, DamageCauser);
+
+	// Reduce the player's health using the HealthComponent if it is valid
+	if (HealthComponent)
+	{
+		HealthComponent->ReduceHealth(DamageAmount);
+	}
+
+	// Return the amount of damage applied
+	return DamageAmount;
 }

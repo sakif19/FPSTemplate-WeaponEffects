@@ -72,3 +72,9 @@ Plugins/**/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+.idea/.idea.FPSTemplate/.idea/.name
+.idea/.idea.FPSTemplate/.idea/indexLayout.xml
+.idea/.idea.FPSTemplate/.idea/projectSettingsUpdater.xml
+.idea/.idea.FPSTemplate/.idea/vcs.xml
+.idea/.idea.FPSTemplate/.idea/workspace.xml
+FPSTemplate.sln.DotSettings.user

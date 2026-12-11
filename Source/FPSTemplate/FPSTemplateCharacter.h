@@ -13,7 +13,8 @@ class UCameraComponent;
 class UInputAction;
 class UInputMappingContext;
 struct FInputActionValue;
-
+// Forward declaration so this header knows UHealthComponent exists without including its full header
+class UHealthComponent;
 DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
 
 UCLASS(config=Game)
@@ -47,11 +48,17 @@ class AFPSTemplateCharacter : public ACharacter
 	
 public:
 	AFPSTemplateCharacter();
+	// Overrides AActor::TakeDamage to pass incoming damage to the HealthComponent
+	virtual float TakeDamage(float DamageAmount, struct FDamageEvent const& DamageEvent, class AController* EventInstigator, AActor* DamageCauser) override;
 
 protected:
 	/** Called for movement input */
 	void Move(const FInputActionValue& Value);
 
+	// Health component responsible for tracking the player's health
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	UHealthComponent* HealthComponent;
+	
 	/** Called for looking input */
 	void Look(const FInputActionValue& Value);
 
