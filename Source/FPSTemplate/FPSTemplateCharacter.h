@@ -15,6 +15,8 @@ class UInputMappingContext;
 struct FInputActionValue;
 // Forward declaration so this header knows UHealthComponent exists without including its full header
 class UHealthComponent;
+// Forward declaration so this header knows UInventoryComponent exists without including its full header
+class UInventoryComponent;
 DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
 
 UCLASS(config=Game)
@@ -48,13 +50,23 @@ class AFPSTemplateCharacter : public ACharacter
 	
 public:
 	AFPSTemplateCharacter();
+	// Returns the player's inventory component so pickups and doors can access it
+	UInventoryComponent* GetInventory() const { return Inventory; } 
+	
+	// Returns the player's health component so items can heal the player
+	UHealthComponent* GetHealthComponent() const { return HealthComponent; }
+	
 	// Overrides AActor::TakeDamage to pass incoming damage to the HealthComponent
 	virtual float TakeDamage(float DamageAmount, struct FDamageEvent const& DamageEvent, class AController* EventInstigator, AActor* DamageCauser) override;
 
 protected:
+	// Inventory component responsible for storing and using collected items
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	UInventoryComponent* Inventory;
+
 	/** Called for movement input */
 	void Move(const FInputActionValue& Value);
-
+	
 	// Health component responsible for tracking the player's health
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	UHealthComponent* HealthComponent;

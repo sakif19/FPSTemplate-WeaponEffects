@@ -12,6 +12,7 @@
 #include "Engine/LocalPlayer.h"
 // Include the full HealthComponent definition so we can create and call functions on it
 #include "HealthComponent.h"
+#include "InventoryComponent.h"
 DEFINE_LOG_CATEGORY(LogTemplateCharacter);
 
 //////////////////////////////////////////////////////////////////////////
@@ -37,6 +38,8 @@ AFPSTemplateCharacter::AFPSTemplateCharacter()
 	Mesh1P->SetRelativeLocation(FVector(-30.f, 0.f, -150.f));
 	// Create the health component and attach it to this character
 	HealthComponent = CreateDefaultSubobject<UHealthComponent>(TEXT("Health Component"));
+	// Create the inventory component that stores picked-up items
+	Inventory = CreateDefaultSubobject<UInventoryComponent>(TEXT("Inventory Component"));
 }
 
 //////////////////////////////////////////////////////////////////////////// Input
